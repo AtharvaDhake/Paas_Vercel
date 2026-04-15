@@ -1,0 +1,34 @@
+<div class="auth-container">
+  <div class="card glass-effect">
+    <h2>Welcome Back!</h2>
+    <p class="subtitle">Login to access your profile</p>
+    
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="john@example.com">
+        @if (loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+          <div class="error">Valid email is required</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="••••••••">
+        @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+          <div class="error">Password is required</div>
+        }
+      </div>
+
+      @if (errorMsg) {
+        <div class="error global-error">{{errorMsg}}</div>
+      }
+
+      <button type="submit" class="btn btn-primary full-width mt-2">Login</button>
+      
+      <p class="text-center mt-3">
+        Don't have an account? <a routerLink="/register" class="link">Create one</a>
+      </p>
+    </form>
+  </div>
+</div>

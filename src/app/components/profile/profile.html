@@ -1,0 +1,29 @@
+<div class="auth-container">
+  <div class="card glass-effect profile-card">
+    <div class="profile-header">
+      <div class="avatar">
+        {{ (auth.user$ | async)?.name?.charAt(0)?.toUpperCase() || 'U' }}
+      </div>
+      <h2>My Profile</h2>
+    </div>
+
+    @if (auth.user$ | async; as user) {
+      <div class="profile-data">
+        <div class="data-group">
+          <span class="label">Name</span>
+          <span class="value">{{user.name}}</span>
+        </div>
+        
+        <div class="data-group">
+          <span class="label">Email</span>
+          <span class="value">{{user.email}}</span>
+        </div>
+
+        <div class="data-group">
+          <span class="label">User ID</span>
+          <span class="value uid">{{user.id}}</span>
+        </div>
+      </div>
+    }
+  </div>
+</div>
